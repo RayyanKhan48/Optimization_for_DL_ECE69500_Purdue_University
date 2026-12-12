@@ -35,7 +35,7 @@ y = np.where(labels[sample] == 0, 1.0, -1.0)
 n, d = X.shape
 
 
-# Logistic loss: L(w) = (1/n) * ∑ ln(1 + exp(-y_i * x_i^⊤ w))
+# Logistic loss: L(w) = (1/n) * ∑ ln(1 + exp(-y_i * x_i^T w))
 def loss(w):
     # logaddexp(0, a) = ln(1 + exp(a))
     ln_function = np.logaddexp(0, -(y * (X @ w)))
@@ -44,7 +44,7 @@ def loss(w):
     return np.mean(ln_function)
 
 
-# Gradient of the logistic loss: ∇L(w) = −(1/n) ∑ y_i x_i σ(-y_i * x_i^⊤ w)
+# Gradient of the logistic loss: ∇L(w) = −(1/n) ∑ y_i x_i σ(-y_i * x_i^T w)
 def gradient(w):
     # Chain rule with u = y_i * x_i^⊤ w
     # d_loss/du = -1/(1+exp(u)) = −σ(−u), where expit is the sigmoid σ
@@ -82,12 +82,12 @@ def gradient_descent(step_sizes):
     return log_reg_loss
 
 
-# Small-step GD: eta = 1/L. Constant throughout all iterations.
+# Small-step GD: η = 1/L. Constant throughout all iterations.
 small_step_sizes = [eta_small] * T
 small_step_loss = gradient_descent(small_step_sizes)
 
 
-# Large-step GD: constant eta = c * T, following eta = Θ(T)
+# Large-step GD: constant η = c * T, following η = Θ(T)
 c = 2  # Chosen
 large_step_size = c * T
 large_step_sizes = [large_step_size] * T
@@ -95,12 +95,12 @@ large_step_loss = gradient_descent(large_step_sizes)
 
 
 # Nesterov's accelerated gradient (NAG)
-# w_{t+1} = w_t − eta * p_t
-# p_t = beta * p_{t-1} + ∇L(w_t − eta * beta * p_{t-1})
+# w_{t+1} = w_t − η * p_t
+# p_t = β * p_{t-1} + ∇L(w_t − η * β * p_{t-1})
 w = np.zeros(d)
 p = np.zeros(d)
 nag_loss = [loss(w)]
-# Start at t = 1 so that the first beta is 0
+# Start at t = 1 so that the first β is 0
 for t in range(1, T + 1):
     # Momentum parameter for logistic regression
     beta = (t - 1) / (t + 2)
@@ -116,12 +116,12 @@ for t in range(1, T + 1):
     nag_loss.append(loss(w))
 
 
-# Silver schedule: step size = h_t / L, where h_t = 1 + rho^(nu(t) - 1)
+# Silver schedule: step size = h_t / L, where h_t = 1 + ρ^(ν(t) - 1)
 rho = 1 + np.sqrt(2)  # Silver ratio
 silver_step_sizes = []
 # Start at t = 1, since t = 0 would loop forever
 for t in range(1, T + 1):
-    # nu(t) (2-adic valuation): number of times t can be halved before it is odd
+    # ν(t) (2-adic valuation): number of times t can be halved before it is odd
     nu = 0
     while t % 2 == 0:
         t = t // 2
