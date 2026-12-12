@@ -17,7 +17,7 @@ train_dataset = datasets.MNIST('./data', train=True, download=True)
 images = train_dataset.data.numpy() # All 60,000 images each 28 x 28 pixels
 labels = train_dataset.targets.numpy() # Corresponding digit (0-9) for each image
 
-# Only considering digits 0 and 8.
+# Only considering digits 0 and 8
 zero_or_eight = np.where((labels == 0) | (labels == 8))[0]
 sample = np.random.choice(zero_or_eight, size=1000, replace=False) # Randomly select 1000 images that are either 0 or 8
 
@@ -121,7 +121,7 @@ rho = 1 + np.sqrt(2)  # Silver ratio
 silver_step_sizes = []
 # Start at t = 1, since t = 0 would loop forever
 for t in range(1, T + 1):
-    # ν(t) (2-adic valuation): number of times t can be halved before it is odd
+    # ν(t): number of times t can be halved before it is odd
     nu = 0
     while t % 2 == 0:
         t = t // 2
