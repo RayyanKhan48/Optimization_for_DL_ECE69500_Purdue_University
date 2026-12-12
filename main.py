@@ -8,9 +8,6 @@ from scipy.special import expit
 from torchvision import datasets
 
 
-# Fix the random seed so the results are reproducible
-#np.random.seed(0)
-
 # k is chosen to set the number of iterations. The silver schedule requires T = 2^k - 1
 k = 15
 T = 2**k - 1
